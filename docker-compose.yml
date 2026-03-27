@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  telegram-api:
+    image: aiogram/telegram-bot-api:latest
+    container_name: local-bot-api
+    restart: unless-stopped
+    environment:
+      TELEGRAM_API_ID: "38002833"
+      TELEGRAM_API_HASH: "88e6d8d5434579e4ade43fe760cdfa22"
+      TELEGRAM_LOCAL: "1"
+    volumes:
+      - telegram_data:/var/lib/telegram-bot-api
+    ports:
+      - "8081:8081"
+
+  bot:
+    build: .
+    container_name: bot-worker
+    restart: unless-stopped
+    environment:
+      LOCAL_API_URL: "http://telegram-api:8081/bot"
+      LOCAL_FILE_URL: "http://telegram-api:8081/file/bot"
+      PYTHONUNBUFFERED: "1"
+    volumes:
+      # Share exactly the same mount path for direct file system access (essential for LOCAL_FILE_URL optimization)
+      - telegram_data:/var/lib/telegram-bot-api
+    depends_on:
+      - telegram-api
+
+volumes:
+  telegram_data:

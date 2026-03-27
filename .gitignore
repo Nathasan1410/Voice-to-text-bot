@@ -1,0 +1,7 @@
+.env
+__pycache__/
+temp/
+*.m4a
+*.mp3
+*.ogg
+.history/

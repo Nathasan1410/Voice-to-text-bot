@@ -1,0 +1,34 @@
+remote: error: GH013: Repository rule violations found for refs/heads/main.        
+remote: 
+remote: - GITHUB PUSH PROTECTION        
+remote:   —————————————————————————————————————————        
+remote:     Resolve the following violations before pushing again        
+remote: 
+remote:     - Push cannot contain secrets        
+remote: 
+remote:             
+remote:      (?) Learn how to resolve a blocked push        
+remote:      https://docs.github.com/code-security/secret-scanning/working-with-secret-scanning-and-push-protection/working-with-push-protection-from-the-command-line#resolving-a-blocked-push        
+remote:             
+remote:             
+remote:       —— Groq API Key ——————————————————————————————————————        
+remote:        locations:        
+remote:          - commit: 32348366c3e83113545b14f0da283caf304cdfdd        
+remote:            path: .history/Voice_to_Text_Test_20260117112938.py:24        
+remote:          - commit: 32348366c3e83113545b14f0da283caf304cdfdd        
+remote:            path: .history/Voice_to_Text_Test_20260117115137.py:24        
+remote:          - commit: 32348366c3e83113545b14f0da283caf304cdfdd        
+remote:            path: .history/Voice_to_Text_Test_20260118103615.py:24        
+remote:          - commit: 32348366c3e83113545b14f0da283caf304cdfdd        
+remote:            path: .history/Voice_to_Text_Test_20260124201523.py:24        
+remote:          - commit: 32348366c3e83113545b14f0da283caf304cdfdd        
+remote:            path: src/services/groq_service.py:8        
+remote:             
+remote:        (?) To push, remove secret from commit(s) or follow this URL to allow the secret.        
+remote:        https://github.com/Nathasan1410/Voice-to-text-bot/security/secret-scanning/unblock-secret/3BVs8vnthfdHWwRUzigrFbmq76F        
+remote:             
+remote: 
+remote: 
+To https://github.com/Nathasan1410/Voice-to-text-bot.git
+ ! [remote rejected] main -> main (push declined due to repository rule violations)
+error: failed to push some refs to 'https://github.com/Nathasan1410/Voice-to-text-bot.git'
